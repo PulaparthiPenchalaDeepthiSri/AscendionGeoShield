@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoShield — AI Geo-Risk Intelligence | Ascendion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- HEADER -->
+<header class="header-bar">
+  <div class="header-left">
+    <div class="logo-mark">
+      <img src="ascendion_logo.jpg" alt="Ascendion" class="ascendion-logo-img">
+      <div class="logo-hex">
+        <svg viewBox="0 0 40 46" fill="none">
+          <path d="M20 2L38 12V34L20 44L2 34V12L20 2Z" stroke="url(#hG)" stroke-width="1.5" fill="none"/>
+          <path d="M20 10L30 16V28L20 34L10 28V16L20 10Z" fill="url(#hF)" opacity="0.3"/>
+          <circle cx="20" cy="23" r="4" fill="url(#hG)"/>
+          <defs>
+            <linearGradient id="hG" x1="2" y1="2" x2="38" y2="44"><stop offset="0%" stop-color="#00fac2"/><stop offset="100%" stop-color="#3bdcff"/></linearGradient>
+            <linearGradient id="hF" x1="10" y1="10" x2="30" y2="34"><stop offset="0%" stop-color="#00fac2"/><stop offset="100%" stop-color="#3bdcff"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">GeoShield</div>
+        <div class="brand-sub">AI GEO-RISK INTELLIGENCE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <nav class="nav-tabs">
+      <a href="#" class="nav-tab active" data-tab="dashboard"><span class="tab-icon">◈</span> DASHBOARD</a>
+      <a href="#" class="nav-tab" data-tab="offices"><span class="tab-icon">◉</span> OFFICES</a>
+      <a href="#" class="nav-tab" data-tab="alerts"><span class="tab-icon">◎</span> ALERTS<span class="tab-badge" id="alertCount">3</span></a>
+      <a href="#" class="nav-tab" data-tab="playbooks"><span class="tab-icon">◈</span> PLAYBOOKS</a>
+    </nav>
+  </div>
+
+  <div class="header-right">
+    <a class="header-worldmonitor" href="https://www.worldmonitor.app/?lat=20.0000&lon=0.0000&zoom=1.00&view=global&timeRange=7d&layers=sanctions%2Cflights" target="_blank">
+      <span>🌐</span>
+      <div>
+        <div class="hwm-title">World Monitor</div>
+        <div class="hwm-sub">Global Risk Map →</div>
+      </div>
+    </a>
+    <div class="theme-toggle" onclick="toggleTheme()" id="themeToggle">
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label" id="themeLabel">🌙 Dark</span>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">LIVE INTEL</div>
+  <div class="ticker-content">
+    <div class="ticker-scroll" id="tickerScroll">
+      <span class="ticker-item normal">🟢 GeoShield AI — Live monitoring active across all 41 Ascendion offices worldwide…</span>
+      <span class="ticker-sep">///</span>
+      <span class="ticker-item normal">📡 Scanning news, weather, traffic and AQI around every office — first scan completes in ~25 seconds after startup</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD TAB ══════════════════════════════════════════ -->
+<main class="main-content" id="tabDashboard">
+
+  <!-- STAT STRIP — order: Total, Signals, Critical, Disruption, Watch, Clear -->
+  <div class="stat-strip">
+    <div class="stat-card"><div class="stat-number" id="statTotal">32</div><div class="stat-label">Total Offices</div><div class="stat-glow"></div></div>
+    <div class="stat-card"><div class="stat-number cyan" id="statScanned">4,291</div><div class="stat-label">Signals Scanned</div><div class="stat-glow cyan"></div></div>
+    <div class="stat-card"><div class="stat-number red" id="statCritical">1</div><div class="stat-label">🔴 Critical</div><div class="stat-glow red"></div></div>
+    <div class="stat-card"><div class="stat-number orange" id="statDisruption">2</div><div class="stat-label">🟠 Disruption</div><div class="stat-glow orange"></div></div>
+    <div class="stat-card"><div class="stat-number amber" id="statWatch">4</div><div class="stat-label">🟡 Watch</div><div class="stat-glow amber"></div></div>
+    <div class="stat-card"><div class="stat-number green" id="statClear">25</div><div class="stat-label">🟢 Clear</div><div class="stat-glow green"></div></div>
+  </div>
+
+  <!-- DASHBOARD GRID -->
+  <div class="dashboard-grid">
+
+    <!-- GLOBAL MAP -->
+    <div class="map-panel panel">
+      <div class="panel-header">
+        <div class="panel-title"><span class="panel-icon">◉</span> GLOBAL ASCENDION OPERATIONS MAP</div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot red"></span>Critical</span>
+          <span class="legend-item"><span class="dot orange"></span>Disruption</span>
+          <span class="legend-item"><span class="dot amber"></span>Watch</span>
+          <span class="legend-item"><span class="dot green"></span>Clear</span>
+        </div>
+      </div>
+      <div class="map-container">
+        <div id="googleMap"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANELS -->
+    <div class="right-panels">
+
+      <!-- ACTIVE ALERTS -->
+      <div class="panel alerts-panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="panel-icon">⚡</span> ACTIVE RISK ALERTS</div>
+          <button class="mini-btn" onclick="showAllAlerts()">View All</button>
+        </div>
+        <div class="alerts-list" id="alertsList">
+          <!-- populated by app.js from live backend data -->
+          <div class="alert-item normal" style="opacity:0.5">
+            <div class="alert-severity-bar"></div>
+            <div class="alert-body">
+              <div class="alert-top"><span class="alert-badge normal">LOADING</span></div>
+              <div class="alert-title">Connecting to GeoShield backend…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI FEED -->
+      <div class="panel intel-panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="panel-icon">🧠</span> AI INTELLIGENCE FEED</div>
+          <div class="ai-scan-indicator"><div class="mini-pulse"></div><span>SCANNING</span></div>
+        </div>
+        <div class="intel-list" id="intelList">
+          <!-- populated by app.js with live weather/AQI/scan data -->
+          <div class="intel-item"><div class="intel-icon normal">◉</div><div class="intel-text"><div class="intel-msg">Connecting to live data feeds…</div><div class="intel-time">Loading…</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM: FULL WIDTH TABLE — Source column, no Action -->
+  <div class="bottom-row">
+    <div class="panel office-table-panel">
+      <div class="panel-header">
+        <div class="panel-title"><span class="panel-icon">◈</span> ALL OFFICES STATUS</div>
+        <div class="table-controls">
+          <select class="mini-select" id="filterStatus" onchange="filterOfficeTable()">
+            <option value="all">All Status</option>
+            <option value="normal">Clear</option>
+            <option value="watch">Watch</option>
+            <option value="disruption">Disruption</option>
+            <option value="critical">Critical</option>
+          </select>
+          <button class="mini-btn" onclick="exportCSV()">⬇ Export</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="risk-table">
+          <thead>
+            <tr><th>Office</th><th>City</th><th>Zone</th><th>Status</th><th>Risk Type</th><th>Employees</th><th>Last Updated</th><th>Source</th></tr>
+          </thead>
+          <tbody id="officeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED WIDGET — dashboard only, shown via JS -->
+  <div class="fixed-status-widget" id="liveWidget">
+    <div class="fsw-status-row">
+      <div class="fsw-dot"></div>
+      <span class="fsw-live">LIVE MONITORING</span>
+    </div>
+    <div class="fsw-time" id="liveTime">--:--:-- IST</div>
+    <button class="fsw-scan-btn" onclick="triggerManualScan()">⟳ SCAN NOW</button>
+  </div>
+
+</main>
+
+<!-- ══ OFFICES TAB ══════════════════════════════════════════ -->
+<main class="main-content hidden" id="tabOffices">
+  <div class="offices-grid" id="officesGrid"></div>
+</main>
+
+<!-- ══ ALERTS TAB ══════════════════════════════════════════ -->
+<main class="main-content hidden" id="tabAlerts">
+  <div class="alerts-full-view">
+    <div class="alerts-header-bar">
+      <h2>All Risk Alerts</h2>
+      <div class="alert-filter-row">
+        <button class="filter-chip active">All</button>
+        <button class="filter-chip">Critical</button>
+        <button class="filter-chip">Disruption</button>
+        <button class="filter-chip">Watch</button>
+        <button class="filter-chip">Resolved</button>
+      </div>
+    </div>
+    <div id="allAlertsList"></div>
+  </div>
+</main>
+
+<!-- ══ PLAYBOOKS TAB ══════════════════════════════════════════ -->
+<main class="main-content hidden" id="tabPlaybooks">
+  <div class="playbooks-grid" id="playbooksGrid"></div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="officeModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title" id="modalCityName">—</div><div class="modal-sub">Office Risk Intelligence</div></div>
+      <button class="modal-close" onclick="closeModal('officeModal')">✕</button>
+    </div>
+    <div class="modal-content" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="alertModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title">📧 Send Risk Alert</div><div class="modal-sub">Compose and dispatch to affected teams</div></div>
+      <button class="modal-close" onclick="closeModal('alertModal')">✕</button>
+    </div>
+    <div class="modal-content">
+      <div class="form-group"><label>Alert Type</label><select class="form-input" id="alertTypeSelect"><option>WFH Advisory</option><option>Safety Alert</option><option>Route Change Advisory</option><option>Delay Notification</option><option>BCP Activation</option></select></div>
+      <div class="form-group"><label>Recipients</label><select class="form-input" id="recipientSelect"><option>All Bangalore Employees</option><option>Bangalore Leadership</option><option>All India Employees</option><option>BCP Team</option></select></div>
+      <div class="form-group"><label>Subject</label><input class="form-input" id="alertSubject"></div>
+      <div class="form-group"><label>Message (AI-Generated)</label><textarea class="form-input form-textarea" id="alertBody" rows="8"></textarea></div>
+      <div class="form-group"><label>Send Via</label>
+        <div class="channel-picks">
+          <label class="channel-label"><input type="checkbox" checked> 📧 Email</label>
+          <label class="channel-label"><input type="checkbox" checked> 💬 MS Teams</label>
+          <label class="channel-label"><input type="checkbox"> 📱 SMS</label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('alertModal')">Cancel</button>
+        <button class="btn-primary" onclick="dispatchAlert()">🚀 Send Alert Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="playbookModal">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <div><div class="modal-title" id="playbookTitle">📋 Response Playbook</div><div class="modal-sub">AI-recommended action plan</div></div>
+      <button class="modal-close" onclick="closeModal('playbookModal')">✕</button>
+    </div>
+    <div class="modal-content" id="playbookContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Google Maps — Global view -->
+<script>
+function initMap() {
+  const mapEl = document.getElementById('googleMap');
+  if (!mapEl) return;
+  const map = new google.maps.Map(mapEl, {
+    zoom: 2,
+    center: { lat: 25, lng: 15 },
+    mapTypeId: 'roadmap',
+    gestureHandling: 'cooperative',
+    mapTypeControl: false,
+    streetViewControl: false,
+    fullscreenControl: true,
+    styles: [
+      {elementType:'geometry',stylers:[{color:'#0d1f2d'}]},
+      {elementType:'labels.text.fill',stylers:[{color:'#7eb8ae'}]},
+      {elementType:'labels.text.stroke',stylers:[{color:'#0d1f2d'}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#1e3a4a'}]},
+      {featureType:'administrative.country',elementType:'geometry.stroke',stylers:[{color:'#2a5060'}]},
+      {featureType:'administrative.country',elementType:'labels.text.fill',stylers:[{color:'#8ba8b0'}]},
+      {featureType:'administrative.province',elementType:'labels',stylers:[{visibility:'off'}]},
+      {featureType:'landscape',elementType:'geometry',stylers:[{color:'#071520'}]},
+      {featureType:'poi',stylers:[{visibility:'off'}]},
+      {featureType:'road',stylers:[{visibility:'simplified'}]},
+      {featureType:'road',elementType:'geometry',stylers:[{color:'#12283a'}]},
+      {featureType:'road.highway',elementType:'geometry',stylers:[{color:'#1a3a50'}]},
+      {featureType:'transit',stylers:[{visibility:'off'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#040f1e'}]},
+      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#3a5a6a'}]}
+    ]
+  });
+
+  // Force map to fill container after render
+  setTimeout(() => {
+    google.maps.event.trigger(map, 'resize');
+    map.setCenter({ lat: 25, lng: 15 });
+  }, 400);
+
+  const offices = [
+    {city:'Bangalore',  lat:12.9716, lng:77.5946, status:'critical',   count:'4 offices', region:'India'},
+    {city:'Hyderabad',  lat:17.4399, lng:78.3800, status:'disruption', count:'2 offices', region:'India'},
+    {city:'Mumbai',     lat:19.0760, lng:72.8777, status:'watch',      count:'3 offices', region:'India'},
+    {city:'Pune',       lat:18.5204, lng:73.8567, status:'disruption', count:'2 offices', region:'India'},
+    {city:'Gurgaon',    lat:28.4595, lng:77.0266, status:'watch',      count:'1 office',  region:'India'},
+    {city:'Chennai',    lat:13.0827, lng:80.2707, status:'normal',     count:'2 offices', region:'India'},
+    {city:'Vadodara',   lat:22.3072, lng:73.1812, status:'normal',     count:'1 office',  region:'India'},
+    {city:'Noida',      lat:28.5355, lng:77.3910, status:'normal',     count:'1 office',  region:'India'},
+    {city:'Coimbatore', lat:11.0168, lng:76.9558, status:'normal',     count:'1 office',  region:'India'},
+    {city:'Kolkata',    lat:22.5726, lng:88.3639, status:'normal',     count:'1 office',  region:'India'},
+    {city:'New Jersey', lat:40.7357, lng:-74.1724,status:'normal',     count:'1 office',  region:'USA'},
+    {city:'Chicago',    lat:41.8781, lng:-87.6298,status:'normal',     count:'1 office',  region:'USA'},
+    {city:'Dallas',     lat:32.7767, lng:-96.7970,status:'watch',      count:'1 office',  region:'USA'},
+    {city:'San Jose',   lat:37.3382, lng:-121.886,status:'normal',     count:'1 office',  region:'USA'},
+    {city:'Atlanta',    lat:33.7490, lng:-84.3880,status:'normal',     count:'1 office',  region:'USA'},
+    {city:'London',     lat:51.5074, lng:-0.1278, status:'normal',     count:'1 office',  region:'UK'},
+    {city:'Amsterdam',  lat:52.3676, lng:4.9041,  status:'normal',     count:'1 office',  region:'Europe'},
+    {city:'Singapore',  lat:1.3521,  lng:103.8198,status:'normal',     count:'1 office',  region:'APAC'},
+    {city:'Sydney',     lat:-33.8688,lng:151.2093,status:'normal',     count:'1 office',  region:'APAC'},
+    {city:'Toronto',    lat:43.6532, lng:-79.3832,status:'normal',     count:'1 office',  region:'Canada'},
+  ];
+
+  const colors = {
+    critical:   {fill:'#ef4444',stroke:'#fca5a5'},
+    disruption: {fill:'#f97316',stroke:'#fdba74'},
+    watch:      {fill:'#fbbf24',stroke:'#fde68a'},
+    normal:     {fill:'#00fac2',stroke:'#6efce8'},
+  };
+  const sizes = {critical:14,disruption:12,watch:10,normal:8};
+  let openIW = null;
+
+  offices.forEach(o => {
+    const c = colors[o.status];
+    const marker = new google.maps.Marker({
+      position:{lat:o.lat,lng:o.lng}, map,
+      title:o.city,
+      icon:{ path:google.maps.SymbolPath.CIRCLE, scale:sizes[o.status],
+             fillColor:c.fill, fillOpacity:0.92, strokeColor:c.stroke, strokeWeight:1.5 }
+    });
+    const iw = new google.maps.InfoWindow({ content:
+      `<div style="background:#0b1c28;color:#cffff4;padding:10px 14px;border-radius:9px;font-family:Inter,sans-serif;min-width:150px;border:1px solid rgba(0,250,194,0.25)">
+        <div style="font-size:13px;font-weight:700;margin-bottom:2px">${o.city}</div>
+        <div style="font-size:10px;color:rgba(207,255,244,0.45);margin-bottom:7px">${o.region} · ${o.count}</div>
+        <span style="display:inline-block;padding:2px 9px;border-radius:7px;font-size:10px;font-weight:700;background:${c.fill}22;color:${c.fill};border:1px solid ${c.fill}44">${o.status.toUpperCase()}</span>
+      </div>`
+    });
+    marker.addListener('click', () => { if(openIW) openIW.close(); iw.open(map,marker); openIW=iw; });
+  });
+  window._geoMap = map;
+}
+</script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAjpGN4ickxPdE7kqmapEm65d-tnH4iLrQ&callback=initMap"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
