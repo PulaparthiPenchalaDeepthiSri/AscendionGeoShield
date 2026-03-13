@@ -818,7 +818,7 @@ app.get('/api/health', (_req, res) => res.json({
 OFFICES = loadOffices();
 const totalEmp = OFFICES.reduce((s, o) => s + (o.emp || 0), 0);
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔══════════════════════════════════════════════════════════════╗
 ║  🛡  GeoShield AI — Ascendion BCP Risk Platform             ║
