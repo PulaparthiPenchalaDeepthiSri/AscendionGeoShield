@@ -839,6 +839,6 @@ API Status:`);
   console.log(`  Email     : ${hasKey(K.smtpUser) ? '✅ live (Gmail)' : '❌ key missing — emails mocked'}\n`);
   console.log(`  Excel     : ${fs.existsSync(EXCEL_PATH) ? `✅ found (${OFFICES.length} offices loaded)` : '❌ offices.xlsx not found! Place it in the GeoShield folder.'}\n`);
 
-  setTimeout(runScan, 3000);
+  setTimeout(runScan, 10000);
   setInterval(runScan, 15 * 60 * 1000);
 });
