@@ -746,7 +746,7 @@ function showOfficeDetail(city, officeId) {
         <div class="activity-dot" style="background:var(--text-dimmer)"></div>
         <div style="font-size:11px">
           <span style="color:var(--cyan);font-size:10px">[${n.source || n.domain || 'GDELT'}]</span>
-          <span style="color:var(--text-dim);margin-left:6px">${n.title}</span>
+          ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer" style="color:var(--text-dim);margin-left:6px;text-decoration:underline;cursor:pointer">${n.title}</a>` : `<span style="color:var(--text-dim);margin-left:6px">${n.title}</span>`}
         </div>
       </div>`).join('')}` : '';
 
